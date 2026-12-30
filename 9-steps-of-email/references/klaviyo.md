@@ -53,14 +53,14 @@ Read:
 - 4.8 (one email, one audience): campaign `audiences.included` / `audiences.excluded` (list and segment IDs; resolve names via `get_list` / `get_segment`). Full-list sends against multiple declared personas are read directly from this field.
 Gaps: none material for pasted or fetched emails.
 
-### Step 5: Code and Test (rules 5.1, 5.3; 5.2 is asked, not read)
+### Step 5: Implement (rules 5.1, 5.3; 5.2 is asked, not read)
 Read:
 - 5.1 (renders without images): template HTML from `get_email_template`: alt text on meaningful images, text or bulletproof-button CTA, image-only construction.
 - 5.3 (broken mechanics): links extracted from HTML, spot-checked where the session can fetch; unrendered placeholder patterns checked via `render_email_template` output. Coupons: `get_coupons` doesn't list Shopify coupons created in Klaviyo's UI, and `render_email_template` fails with 400 for templates that use them. Verify coupons in the UI (live 2026-09).
 - 5.2 (QA process) is a user question in the evidence phase; Klaviyo has no object for it.
 Gaps: actual client rendering (Outlook, Gmail clipping) is not exposed by any endpoint; grade from HTML structure and mark client behavior UNVERIFIABLE.
 
-### Step 6: Dynamic Automated User Segments (rules 6.1, 6.2, 6.3)
+### Step 6: Segment & Automate (rules 6.1, 6.2, 6.3)
 Read:
 - `get_lists` and `get_segments` for the full audience inventory. In Klaviyo the object type IS the static/dynamic distinction: lists are static membership, segments are rule-based and auto-updating. That maps directly onto 6.2.
 - Segment definitions: `get_segment` with `fields[segment]=definition,definition.condition_groups` exposes the actual rule logic. 6.3 checks whether any active segment's conditions key on engagement (opened, clicked, active on site, recency windows) rather than attributes only.

@@ -42,9 +42,9 @@ The skill is connector-agnostic. It adapts to whatever ESP/CRM tools are present
 
 ## Roadmap and honesty about depth
 
-Grading rules for Steps 1-4 are drawn from the published step articles and are complete. Rules for Steps 5-9 are drawn from the method's outline and are v1 depth. Their articles are published now, at https://elenion.digital/9-steps, and the rules will be expanded from them in a later version. This is marked in the rules file itself.
+Grading rules for all nine steps are drawn from the published articles at https://elenion.digital/9-steps. The rules added for Steps 5-9 in v1.2 are newer than the Klaviyo mapping, so for those the skill asks you or marks the finding unverifiable. This is marked in the rules file itself.
 
-Planned: additional platform mappings; expanded Steps 5-9 rules; a sample audit report on a fictional account.
+Planned: additional platform mappings; Klaviyo evidence paths for the v1.2 rules; a sample audit report on a fictional account.
 
 ## What it refuses to do
 

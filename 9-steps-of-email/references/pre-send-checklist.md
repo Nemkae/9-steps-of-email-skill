@@ -42,6 +42,8 @@ Five questions, each answered with evidence from the email, not scored [4.3]:
 ## 6. Rendering and mechanics
 - [ ] * Every link tested and correct [5.3]
 - [ ] * No unrendered placeholders or merge tags [5.3]
+- [ ] Read once with images off: the point and the next action are still clear [5.1]
+- [ ] Every version the conditions can produce has been seen, the missing-data one included [5.4]
 - [ ] Alt text on meaningful images [5.1]
 - [ ] Checked on at least one mobile client [5.2]
 - [ ] Readable font sizes and contrast; important content above the fold [5.1]
@@ -49,6 +51,7 @@ Five questions, each answered with evidence from the email, not scored [4.3]:
 
 ## 7. Audience and sending
 - [ ] The segment receiving this is the audience the point is for [4.8, 6.1]
+- [ ] People in a flow this would interrupt are held back [6.5]
 - [ ] Engagement filter applied where the send is not transactional [6.3, 7.2]
 - [ ] * Unsubscribe link present, visible, one click [2.1, 2.2]
 - [ ] From address accepts replies (strongly advised, not required) [3.1 advisory]

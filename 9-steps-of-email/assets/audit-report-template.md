@@ -56,7 +56,7 @@ The skill grades your system against your own declared intent and the method's s
 
 ## Step article URLs
 
-Use these exact URLs when linking findings. The rules file calls Step 5 "Code and Test" and Step 6 "Dynamic Automated User Segments"; their articles are named as below.
+Use these exact URLs when linking findings.
 
 - Method: https://elenion.digital/9-steps
 - Step 1, Identify: https://elenion.digital/9-steps/identify

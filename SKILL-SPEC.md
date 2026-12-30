@@ -59,7 +59,7 @@ Do NOT write a Bento mapping for the public repo.
 - ESP list in description: Klaviyo, Drip, ActiveCampaign, Kit, Beehiiv, Braze, HubSpot, Salesforce, Mailchimp. Bento excluded from public copy.
 - Checklist: MD in repo is the working artifact; branded PDF on site is canonical, formula-free in its next regeneration.
 - Model recommendation is a README line, generic ("most capable available"), never a specific model name.
-- Steps 5-9 rules are v1 depth, marked honestly, expand with articles.
+- Steps 5-9 rules were v1 depth until v1.2, when they were expanded from the published articles (owner request, 2026-12-30).
 
 ## 8. Voice
 Direct, second person, technically precise, no em dashes, no filler, no marketing-blog cadence. Findings state the structural consequence, never a character judgment. Refusals are one line plus an alternative.
@@ -67,6 +67,5 @@ Direct, second person, technically precise, no em dashes, no filler, no marketin
 ## 9. Owner TODOs (not Code's)
 - License choice.
 - Regenerate the site checklist PDF from `pre-send-checklist.md`, formula-free; upload to R2 (existing TODO).
-- Steps 5-9 articles are published and linked in the report template (v1.1.1); expand the rules file from them.
 - Produce `examples/example-audit.md` from a fictional ACME-posture account (v1.1).
 - Launch content: LinkedIn post (connectors give hands / skill gives judgment), Reddit r/emailmarketing post leading with a sample report, submissions to awesome-claude-skills lists.

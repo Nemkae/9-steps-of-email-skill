@@ -292,19 +292,22 @@ ADVISORIES ATTACHED TO STEP 4: mobile rendering advice when unverifiable; plain-
 
 ---
 
-## Step 5: Code and Test (rendering, QA)
+## Step 5: Implement (code, rendering, QA)
 
 ### 5.1 Renders without images
 TYPE: STRUCTURAL
 GRADED AGAINST: method rule
 EVIDENCE: email HTML (live: template source; paste: item 2 if HTML provided, else UNVERIFIABLE)
 RULE: The email communicates its point and its primary CTA with images blocked. Alt text on meaningful images, text-based or bulletproof primary CTA (cross-ref 4.6), no image-only emails. Image blocking is a default state in enough clients that an image-dependent email is a coin-flip email.
+HOW TO TEST: read the email with images off. Can you still say what it is about and what to do next? Yes passes, whatever it looks like.
+NON-FINDING: alt="" on decoration, and square corners, missing shadows or a substitute font. A difference that still works is a graceful fall, not a defect.
 
 ### 5.2 QA process exists
 TYPE: FIT
 GRADED AGAINST: B5 (resources)
 EVIDENCE: user asked directly during evidence phase: what happens between "email written" and "email sent"?
 LOGIC: Scaled like 3.4. Solo operator: the finding triggers only if the answer is "nothing, I hit send" AND observed emails show rendering or link defects, in which case the defect is the evidence. Committed/team ownership: absence of any defined check (test send, link click-through, rendering check on at least one mobile client) is the finding regardless of visible defects, because at that scale defects are a when, not an if.
+WHAT COUNTS AS A CHECK: every link clicked (logo and footer included), leftovers and the missing-name case looked for, images turned off, opened on a real phone, the landing page opened from the button, unsubscribe clicked, a second person reading. Name the ones missing; do not demand all seven from a solo operator.
 NON-FINDING: absence of paid testing tools. The method requires a process, not a subscription.
 
 ### 5.3 Broken mechanics
@@ -313,9 +316,27 @@ GRADED AGAINST: method rule (an email's links must work)
 EVIDENCE: observed emails; links spot-checked where fetchable
 LOGIC: Dead links, placeholder text ({first_name} unrendered, "INSERT SUBJECT"), broken personalization fallbacks. Binary, evidence-based, no judgment involved. Highest-confidence finding type in the audit when found; also the most embarrassing, so the report words it factually and moves on.
 
+### 5.4 Every version has been seen
+TYPE: COHERENCE
+GRADED AGAINST: the user's stated QA process (5.2)
+EVIDENCE: live: conditional blocks in template source; paste: HTML from item 2, else user asked: "how many versions can this email turn into, and who has looked at each?"
+LOGIC: Conditions multiply: three independent conditions with two answers each make eight emails. If the declared check covers one rendering and the template can produce several, the unseen ones ship untested. Count them from the source and state the number. The fallback for missing data is a version too: check what the email says when the name, the plan or the live value is absent.
+Options: test every version / have fewer conditions.
+NON-FINDING: dynamic content itself, or its absence. A template with no conditions has nothing to grade here.
+
+### 5.5 Every language is its own build
+TYPE: COHERENCE
+GRADED AGAINST: languages the user says they send in
+EVIDENCE: templates per language; user asked which language versions get checked
+LOGIC: Applies only to senders in more than one language. Longer words break buttons, and right-to-left languages turn the whole layout around. The finding triggers when a language is sent but never checked.
+NON-FINDING: sending in one language.
+
+STEP 5 UNVERIFIABLE CONDITIONS: 5.1 and 5.4 without template source; actual client rendering in any mode without a preview tool.
+ADVISORIES ATTACHED TO STEP 5: a solid background color behind images and behind text on a picture; a chosen fallback font; a logo that survives dark mode; one reusable template made of blocks, so a fix in the block reaches every later email. How the template was built (visual builder, framework, by hand) is never graded.
+
 ---
 
-## Step 6: Dynamic Automated User Segments
+## Step 6: Segment & Automate
 
 ### 6.1 Segments exist beyond "everyone"
 TYPE: COHERENCE
@@ -329,6 +350,7 @@ GRADED AGAINST: B4 journey declaration
 EVIDENCE: segment definitions: rule-based (auto-updating on behavior/attributes) or manually maintained lists?
 LOGIC: A declared journey implies movement: subscribers change state (new, engaged, converted, dormant). Manually maintained lists cannot track movement; they fossilize the day they were made. The finding names specific declared transitions (from B4) that no dynamic rule currently detects.
 UNVERIFIABLE in paste mode if item 6 lists names without definitions; the names alone often tell the story ("Newsletter Final List 2 REAL") but are graded only as advisory-level observation.
+NON-FINDING: a segment that gates no send because it exists to measure (one per funnel stage, clickers on a topic). Ask before calling a segment unused. Advise labeling each one "for sending" or "for measuring", so nobody cleans up the second kind.
 
 ### 6.3 Engagement data feeds segmentation
 TYPE: COHERENCE
@@ -336,6 +358,34 @@ GRADED AGAINST: B1 (when retention/nurture ranked top-two)
 EVIDENCE: segment definitions: does any segment key on engagement recency or behavior (email or site), or are all segments attribute-based (signup source, geography, purchase category)?
 LOGIC: Retention-ranked declarations require the system to know who is drifting before they're gone. All-attribute segmentation means the system cannot distinguish an engaged subscriber from a ghost. Finding severity rises when combined with observed full-list sending (cross-ref 7.2).
 NON-FINDING: the absence of a formal engagement data model. The method's Step 6 ideal (mirrored DB, unified metrics) is report-level advice at most scales; the gradeable minimum is "at least one engagement-aware segment exists and is used."
+
+### 6.4 Flows know who enters, who leaves and what waits
+TYPE: COHERENCE
+GRADED AGAINST: B4 journey declaration
+EVIDENCE: live: flow triggers, filters and exit conditions; paste: item 1, plus user asked for the most important flow
+LOGIC: Three questions per flow, each answered from evidence:
+- Entry: is it a state ("started a trial"), or only a date or a manual add?
+- Exit: does reaching the flow's goal end it? Someone who has paid and still gets "your trial is ending" is the archetypal finding.
+- Waiting: which other emails does a person in this flow skip? If none, see 6.5.
+Between emails, time is what is used when nothing happened. A flow that runs on the calendar alone, while the event it waits for is available as data, earns the finding.
+Severity: high when a missing exit sends people messages that are false for them.
+NON-FINDING: the number of emails and the length of the waits. The method has no right number; the count follows from the beliefs the flow must build (2.4, BUILD: FLOW).
+
+### 6.5 Two emails, one person
+TYPE: COHERENCE
+GRADED AGAINST: B2 declaration, plus any promise about frequency made at signup
+EVIDENCE: flow and campaign audiences that can overlap; exclusions; any limit per person; user asked: "if two emails want the same person today, what happens?"
+LOGIC: Flows get built one at a time and only the subscriber sees them all together. The method's order: transactional always goes, marketing core (moves a person along the journey) goes before marketing expanded (newsletter, seasonal, ads), and the lower one waits or does not go. The finding triggers when overlap is possible and no rule decides it.
+NON-FINDING: what the limit is. Having one is graded; its value is the user's.
+
+### 6.6 The data still arrives
+TYPE: COHERENCE
+GRADED AGAINST: A3 conversion event, and the flows that depend on it
+EVIDENCE: live: when the A3 event was last received; paste: user asked "when did your shop or app last send something to your email tool?"
+LOGIC: Data made elsewhere can be late or can stop, and connections break quietly. A flow that keeps reminding people about a cart they already paid for is a broken connection, not a copy problem. The finding triggers when a send or an exit depends on an event that is not arriving, or when the A3 event never comes back to the sending tool at all.
+NON-FINDING: absence of a CDP or a unified data model. One working connection for the action that matters is the gradeable minimum.
+
+STEP 6 UNVERIFIABLE CONDITIONS: 6.4 and 6.6 in paste mode without trigger and event detail.
 
 ---
 
@@ -345,8 +395,13 @@ NON-FINDING: the absence of a formal engagement data model. The method's Step 6 
 TYPE: STRUCTURAL
 GRADED AGAINST: method rule, citing the current industry-mandatory state (SPF, DKIM, DMARC at minimum policy)
 EVIDENCE: live: sending domain DNS lookup where tools allow; paste: user asked for sending domain, checked if fetchable, else UNVERIFIABLE
-RULE: Mandatory since the 2024 Gmail/Yahoo bulk sender requirements. This is the one place the method cites an external mandate rather than its own rule, because the mailbox providers made it non-optional. Missing DMARC or unaligned SPF/DKIM is a finding at any scale.
-MAINTENANCE NOTE: cites external requirements that change. Last verified: 2026-08-17. Revisit on each major sender-requirement update.
+RULE: All three, at any size. Gmail requires SPF or DKIM from everyone, and SPF, DKIM and DMARC with alignment from senders of more than 5,000 messages a day to Gmail (subdomains count together with the main domain); Yahoo asks for nearly the same. Above that line a gap is a provider mandate, below it a method rule: say which. This is the one place, with 7.4, where the method cites an external requirement.
+BROKEN SPF, checkable from the record itself:
+- more than one SPF record on the domain (they do not add up, the check fails)
+- more than ten DNS lookups, nested includes counted
+- "+all" (the whole world may send)
+SPF passing on the ESP's return-path domain is not alignment. Look for DKIM signed by the user's own domain.
+MAINTENANCE NOTE: cites external requirements that change. Last verified: 2026-12-30. Revisit on each major sender-requirement update.
 
 ### 7.2 Send volume concentration
 TYPE: COHERENCE
@@ -365,7 +420,39 @@ LOGIC: At meaningful scale, transactional and marketing sends share a reputation
 TYPE: STRUCTURAL
 GRADED AGAINST: method rule (bounces and complaints must be processed, not accumulated)
 EVIDENCE: live: suppression list existence, bounce handling settings; paste: item 5, else UNVERIFIABLE
-RULE: Hard bounces suppressed after first occurrence, complaint feedback loops honored where the ESP exposes them, no re-sending to suppressed addresses. Most ESPs automate this; the finding usually appears only on self-hosted or hybrid infrastructure, where it is severe.
+RULE: Every bounce and complaint is processed, and an address that has been given up on is not mailed again. What to do depends on the reason, not only on "soft" or "hard":
+- Address does not exist (5.1.1): removed after the first one.
+- Mailbox full (4.2.2 or 5.2.2): retried; removed if it goes on for weeks.
+- Blocked or refused by policy (5.7.1): stop and find the cause. The address is fine, the sender is the problem. Removing these addresses hides the finding.
+- Other temporary refusals (4xx): the system retries on its own; the same answer for weeks counts as a no.
+4xx and 5xx are what the receiving server chose to say, and servers differ, so read the text next to the code. "Suppress everything 5xx" and "ignore everything 4xx" are both gaps when nobody has looked at the reasons.
+COMPLAINTS: feedback loops honored where they exist. Gmail has none that names people, so its only instrument is the spam rate in Postmaster Tools: Google asks for under 0.1% and says never to reach 0.3% (external requirement, last verified 2026-12-30).
+On an ESP most of this is automatic. Ask two things: what does it count as a hard bounce, and after how many soft ones does it stop? The severe version of this finding appears on self-hosted or hybrid infrastructure, and on lists where an import re-adds suppressed addresses.
+
+### 7.5 DMARC is on its way somewhere
+TYPE: FIT
+GRADED AGAINST: B5 (ownership)
+EVIDENCE: the DMARC record (p= and rua=); user asked: who reads the reports?
+LOGIC: "p=none" only watches. It satisfies the providers and stops nobody from sending in the user's name. As a stage it is right, as a destination it is a gap. The finding triggers on p=none with no report address, or with reports nobody reads.
+Options: read the reports and fix every legitimate sender, then quarantine, then reject. Never recommend jumping straight to reject: it blocks the forgotten tools (invoices, support desk) first.
+NON-FINDING: p=none with a named reader and a plan. Also p=quarantine kept on a domain whose people write to mailing lists, where reject breaks their mail.
+
+### 7.6 The sending domain fits the mail
+TYPE: FIT
+GRADED AGAINST: system scale, message types in use (3.2)
+EVIDENCE: From domains per message type
+LOGIC: The main domain is for people; system and marketing mail go on subdomains, one per kind. Triggers: bulk marketing on the domain staff write from; a lookalike secondary domain (teaches customers to trust addresses that may not be the user's); a new domain adopted because the old one got burned, with the cause unfixed. The last one is severity high.
+NON-FINDING: a small sender with one kind of mail on the main domain, and a new domain landing in spam at first. No history is not a mistake; growth from engaged people is the only cure.
+
+### 7.7 Own servers are earned
+TYPE: FIT
+GRADED AGAINST: B5 (resources), observed volume
+EVIDENCE: user asked; live where infrastructure is exposed
+LOGIC: Applies only when the user runs, or plans to run, their own sending servers. The method's position: that is for enormous senders whose API bill can no longer be justified and who can staff a team for it. The finding triggers when nobody is named for IP history, reverse DNS, signing, bounce processing, per-provider speed and warm-up.
+NON-FINDING: using a sending service, at any size.
+
+STEP 7 UNVERIFIABLE CONDITIONS: 7.1, 7.5 without DNS access; inbox placement in any mode without seed or panel data. "Delivered" is not placement; never report it as such.
+ADVISORIES ATTACHED TO STEP 7: Postmaster Tools set up; the welcome email asking for one honest nudge (a reply, a star or a contact, not all of them). Tricks for leaving Gmail's Promotions tab are not advised: it is part of the inbox. Bought lists are covered by 2.3 and 2.6 and have no version that passes.
 
 ---
 
@@ -377,13 +464,24 @@ GRADED AGAINST: user's D1/D2 self-diagnosis and stated practices
 EVIDENCE: user asked: what was your last test, what did it teach you, what changed because of it?
 LOGIC: The method's claim: test for knowledge, not results. The gradeable version: a test that produced no decision is decoration. The finding triggers when the user reports testing activity (subject line A/Bs are the usual answer) but cannot name one thing the last three tests changed. No finding for not testing at all at small scale; a solo sender's resources may be better spent elsewhere, and pretending otherwise would be tactics theater.
 NON-FINDING: absence of a formal testing program. Graded on declared activity vs its yield, not on presence.
+NON-FINDING: which way they test. Following the results (try many things, keep what wins) and following a theory (guess why people don't move, check it) are both honest. The first needs a lot of traffic, so on a small list it is a FIT observation, with the second as the option.
 
 ### 8.2 Metrics watched match goals declared
 TYPE: COHERENCE
 GRADED AGAINST: B1 ranking
 EVIDENCE: D1/D2 language + user asked: which numbers do you check after a send?
-LOGIC: The vanity-metric check, graded against their own goals. Retention ranked first but only open rates watched: the declared goal has no instrument. Conversion ranked first but click-through never traced to the A3 conversion event: same gap. The finding names the unmeasured declaration, not the metric choice itself.
+LOGIC: The vanity-metric check, graded against their own goals. Retention ranked first but only open rates watched: the declared goal has no instrument. Conversion ranked first but click-through never traced to the A3 conversion event: same gap. The finding names the unmeasured declaration, not the metric choice itself. When clicks are healthy and the A3 event is not, say where the gap is: the email did its job, look at the page (4.4).
 NON-FINDING: any particular metric being good or bad. Open rates post-Apple-MPP get a reliability note when the user leans on them, worded as measurement caveat, not violation.
+
+### 8.3 The result can carry the conclusion
+TYPE: COHERENCE
+GRADED AGAINST: the user's own claim ("B won", "short emails work for us")
+EVIDENCE: user asked about the last test: what changed between versions, did they run at the same time, how many people in each, when was the end decided?
+LOGIC: Graded only when the user leans on a test result. Each "no" weakens the claim, and the finding says which: one change at a time, versions side by side, sample size worked out before the start, end date fixed before the start (stopping on the first good day finds winners that are not there). A single win treated as a law about subscribers is the most common case. The method's answer is a second, similar test that tries to break it.
+Never compute significance from memory. Point to a calculator, or run the numbers if the session can execute code, and show the inputs.
+NON-FINDING: small lists that do not test. Replies and five customer conversations are research too.
+
+ADVISORIES ATTACHED TO STEP 8: write the theory down before the test ("I think [people] do [this] because [reason]. If I'm right, [change] moves [number]. If I'm wrong, I'll [do this]."); look at the median when a few large orders pull the average; compare a jump with how much the number moves on its own.
 
 ---
 
@@ -394,6 +492,8 @@ TYPE: FIT
 GRADED AGAINST: B5 (scaled like 3.4, 5.2)
 EVIDENCE: user asked: where does what you learned live? Would a new owner of this channel inherit it or start from zero?
 LOGIC: At committed/team scale, learnings that live in one person's head are a liability the method treats as unfinished Step 9. At solo scale, advisory at most.
+WHAT COUNTS AS A HOME: belief, test, result, change, per learning, wherever it is written. An empty last column means the row is not finished. Rows where the user was wrong are kept.
+ADVISORY attached: keep it as plain text an AI agent can read too, next to the personas and the flow rules. An agent connected to the ESP sees the numbers and not the reasons, so it will propose again what was already tried.
 
 ### 9.2 The loop actually loops
 TYPE: COHERENCE
@@ -401,8 +501,14 @@ GRADED AGAINST: D1/D2 + observed system age markers
 EVIDENCE: live: flow last-edited dates where exposed; user asked: when did a finding from your data last change a flow, a segment, or a message?
 LOGIC: The method's Step 9 is a return arrow to Step 4, and the gradeable question is whether the arrow has ever been traversed. Flows untouched for years while D2 reports declining results is the finding: the system emits data no one feeds back. Severity scales with the gap between declared analysis activity (8.1) and observed system stasis.
 NON-FINDING: stability itself. An untouched flow that works is not a gap; untouched AND underperforming AND unexamined is.
+HOW FAR BACK: name the step the evidence points to. Weak clicks on good audiences: Step 4. Good emails and people who still don't move: Step 2. Buyers who don't match the declared personas: Step 1. One change per round.
 
-STEPS 5-9 ROADMAP NOTE: rules above are v1 depth, drawn from the method's outline; the step-by-step articles are published at https://elenion.digital/9-steps, and the rules expand from them in a later version. Structural rules here are complete; coherence rules gain platform-specific evidence paths (`references/<platform>.md`) in v1.x.
+### 9.3 Agents with a send button
+TYPE: ADVISORY
+EVIDENCE: user mentions an AI agent or automation connected to the ESP with write access
+ADVICE: Start with reading. Let it look, count and draft; a person presses send. It is also one more system that sees subscribers' personal data, so the user should know where that data goes. This skill holds itself to the same rule.
+
+STEPS 5-9 NOTE: expanded in v1.2 from the published articles at https://elenion.digital/9-steps. Rules 5.4, 5.5, 6.4-6.6, 7.5-7.7, 8.3 and 9.3 are new there. Platform mapping files may not cover them yet; without a mapping, ask the user or mark UNVERIFIABLE.
 
 ---
 

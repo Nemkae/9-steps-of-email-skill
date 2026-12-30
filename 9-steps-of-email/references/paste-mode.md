@@ -8,11 +8,11 @@ Opening line to the user, in prose: "No account connected, so I'll work from wha
 
 **1. Flow inventory**
 List of active automations/flows and scheduled campaign types, with triggers if known. A screenshot of the automations screen is fine.
-Feeds: Steps 2, 3 (2.4, 2.5, 3.2, 3.5), 6.2, 7.2 (weak), 9.2 (if last-edited dates visible).
+Feeds: Steps 2, 3 (2.4, 2.5, 3.2, 3.5), 6.2, 6.4 (if triggers and exits are described), 6.5, 7.2 (weak), 9.2 (if last-edited dates visible).
 
 **2. Three representative emails, full content**
 One automated (welcome or onboarding), one typical campaign or newsletter, one the user considers their best performer. Subject lines included. HTML source if available; rendered copy otherwise.
-Feeds: Step 1 (1.2, 1.3, 1.5b), Step 4 (all), 5.1 (HTML only), 5.3.
+Feeds: Step 1 (1.2, 1.3, 1.5b), Step 4 (all), 5.1 and 5.4 (HTML only), 5.3, 7.6 (From addresses).
 
 **3. The signup path**
 URL of the main signup form or a screenshot, plus the confirmation email if one exists.
@@ -31,9 +31,11 @@ Names and rough definitions of segments actually used for sending.
 Feeds: 6.1, 6.2, 6.3, 4.8.
 
 ## Also ask during evidence phase (short, conversational)
-- Sending domain (for 7.1, checked if tools allow DNS lookup)
+- Sending domain (for 7.1 and 7.5, checked if tools allow DNS lookup), and who reads the DMARC reports (7.5)
 - What happens between "email written" and "email sent" (5.2)
-- Last test run, what it taught, what changed (8.1)
+- If two emails want the same person on the same day, what happens (6.5)
+- When the shop or app last sent something to the email tool (6.6)
+- Last test run, what it taught, what changed (8.1), and how it was run if they lean on the result (8.3)
 - Which numbers get checked after a send (8.2)
 - Where learnings live (9.1)
 - When data last changed a flow, segment, or message (9.2)

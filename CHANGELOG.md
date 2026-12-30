@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.2.0 (unreleased)
+
+- Steps 5-9 rules expanded from the published articles; Steps 1-4 unchanged
+- Changed: 7.4 no longer drops every hard bounce after the first one. What happens to an address depends on the reason for the bounce
+- Changed: 7.1 separates what Gmail requires from everyone and from large senders, and lists the ways an SPF record breaks
+- New rules: 5.4 (every version seen), 5.5 (every language checked), 6.4 (flow entry, exit, waiting), 6.5 (two emails, one person), 6.6 (data still arrives), 7.5 (DMARC beyond "none"), 7.6 (sending domain), 7.7 (own servers), 8.3 (what a test result can carry), 9.3 (agents with write access, advisory)
+- More non-findings: measuring segments, number of emails in a flow, which way you test, differences between mail apps that still work
+- Steps 5 and 6 are named as on the site: Implement, Segment & Automate
+
 ## v1.1.1 (2026-12-30)
 
 - The method moved to https://elenion.digital/9-steps, and every link in the skill follows it
