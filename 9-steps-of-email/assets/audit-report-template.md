@@ -4,7 +4,7 @@
 **Mode:** LIVE ([platform]) / PASTE
 **Evidence coverage:** [X of 6 evidence items provided]; [N] findings marked UNVERIFIABLE for lack of evidence
 **Audit trigger:** [D3]
-**Method:** 9 Steps of Email, https://9steps.email/method
+**Method:** 9 Steps of Email, https://elenion.digital/9-steps
 
 ---
 
@@ -38,7 +38,7 @@ Graded against: [method rule / your declaration "..." / your declared context: .
 Observed: [evidence, specific]
 Gap: [the finding, in the rule's template wording]
 Options: [A, tradeoff / B, tradeoff. Never "best practice." One option is fine when the method allows one.]
-[Link: 9steps.email step article for Steps 1-4; step name only for 5-9]
+[Link: the step's article, from "Step article URLs" below]
 
 ## Advisories
 [Reply path, plain-text alternative, content strategy prerequisite, segment-naming observations, anything the method advises but does not require. No severity, no verdict weight. Two lines each. Omit the section if empty.]
@@ -56,10 +56,15 @@ The skill grades your system against your own declared intent and the method's s
 
 ## Step article URLs
 
-Use these exact URLs when linking Step 1-4 findings. Steps 5-9: step name only, no URL, until their articles are published.
+Use these exact URLs when linking findings. The rules file calls Step 5 "Code and Test" and Step 6 "Dynamic Automated User Segments"; their articles are named as below.
 
-- Method pillar: https://www.9steps.email/method
-- Step 1, Identify: https://www.9steps.email/articles/step-1-identify
-- Step 2, The Flow: https://www.9steps.email/articles/step-2-the-flow
-- Step 3, Sync: https://www.9steps.email/articles/step-3-sync
-- Step 4, Define: https://www.9steps.email/articles/step-4-define
+- Method: https://elenion.digital/9-steps
+- Step 1, Identify: https://elenion.digital/9-steps/identify
+- Step 2, The Flow: https://elenion.digital/9-steps/the-flow
+- Step 3, Sync: https://elenion.digital/9-steps/sync
+- Step 4, Define: https://elenion.digital/9-steps/define
+- Step 5, Implement: https://elenion.digital/9-steps/implement
+- Step 6, Segment & Automate: https://elenion.digital/9-steps/segment-and-automate
+- Step 7, Send & Deliver: https://elenion.digital/9-steps/send-and-deliver
+- Step 8, Analyze & Learn: https://elenion.digital/9-steps/analyze-and-learn
+- Step 9, Iterate & Improve: https://elenion.digital/9-steps/iterate-and-improve

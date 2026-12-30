@@ -10,7 +10,7 @@ Everyone is connecting Claude to their ESP or CRM. Nobody is telling it what goo
 
 This skill fixes the rubric. The 9 Steps of Email is a tool-agnostic framework from 2013 that has survived every platform shift since. It grades structure, not tactics: it never claims to know how often you should send or what your open rate should be. It checks whether your system serves the goals you say it has, and it flags the small set of things the method treats as non-negotiable.
 
-Method: https://9steps.email/method
+Method: https://elenion.digital/9-steps
 
 ## What it does
 
@@ -30,7 +30,7 @@ Method: https://9steps.email/method
 
 **Claude Code:** copy the `9-steps-of-email` folder into `~/.claude/skills/` (personal, available in all your projects) or into a project's `.claude/skills/` (that project only), so that `SKILL.md` sits at `~/.claude/skills/9-steps-of-email/SKILL.md`. The skill loads when relevant, or invoke it directly with `/9-steps-of-email`.
 
-Read the method without installing anything: https://9steps.email
+Read the method without installing anything: https://elenion.digital/9-steps
 
 ## Model recommendation
 
@@ -42,7 +42,7 @@ The skill is connector-agnostic. It adapts to whatever ESP/CRM tools are present
 
 ## Roadmap and honesty about depth
 
-Grading rules for Steps 1-4 are drawn from the published step articles and are complete. Rules for Steps 5-9 are drawn from the method's outline and are v1 depth; they expand as each step's article is published at 9steps.email. This is marked in the rules file itself.
+Grading rules for Steps 1-4 are drawn from the published step articles and are complete. Rules for Steps 5-9 are drawn from the method's outline and are v1 depth. Their articles are published now, at https://elenion.digital/9-steps, and the rules will be expanded from them in a later version. This is marked in the rules file itself.
 
 Planned: additional platform mappings; expanded Steps 5-9 rules; a sample audit report on a fictional account.
 

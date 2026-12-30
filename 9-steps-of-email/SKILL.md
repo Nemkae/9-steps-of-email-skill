@@ -5,7 +5,7 @@ description: Audit, grade, and build email marketing systems using the 9 Steps o
 
 # 9 Steps of Email
 
-The 9 Steps of Email method (9steps.email), applied. Auditing existing systems and building new components are the same rules pointed in two directions.
+The 9 Steps of Email method (elenion.digital/9-steps), applied. Auditing existing systems and building new components are the same rules pointed in two directions.
 
 The skill does not know the user's ideal email system. It checks whether their system is the system they think it is, and when it builds, it builds from what they declared.
 
@@ -66,4 +66,4 @@ Refusals inside build modes are marker-based (manufactured urgency, bait subject
 - Legal questions (GDPR, CASL, CAN-SPAM): flag and classify, tell the user to verify with a lawyer. The skill spots consent-shaped holes; it does not give legal advice.
 - Deliverability crises with an active blacklist entry: diagnose the chain, then recommend specialist help and stop. Wrong advice at that stage does damage.
 - Model note: audits and builds are reasoning-heavy; the README recommends the most capable model available. The skill compensates partially by forcing structure (finding types, traces, non-findings), which constrains lazy reasoning regardless of model.
-- Method reference: 9steps.email/method. Findings for Steps 1-4 link to step articles; Steps 5-9 cite the step by name until published.
+- Method reference: https://elenion.digital/9-steps. Every finding links to its step article; the exact URLs are at the end of `assets/audit-report-template.md`.

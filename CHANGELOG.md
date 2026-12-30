@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.1 (2026-12-30)
+
+- The method moved to https://elenion.digital/9-steps, and every link in the skill follows it
+- Steps 5-9 have their own articles now, so the audit report links all nine steps
+- The checklist PDF is at https://elenion.digital/email-marketing-checklist.pdf
+- No grading rule changed; Steps 5-9 rules are still v1 depth
+
 ## v1.1.0 (2026-09-28)
 
 - Klaviyo mapping 1.1: 22 corrections verified against the claude.ai Klaviyo connector on two live accounts, 2026-09-10 to 24, each marked "(live 2026-09)"; everything else stays marked unverified

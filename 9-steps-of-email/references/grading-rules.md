@@ -402,7 +402,7 @@ EVIDENCE: live: flow last-edited dates where exposed; user asked: when did a fin
 LOGIC: The method's Step 9 is a return arrow to Step 4, and the gradeable question is whether the arrow has ever been traversed. Flows untouched for years while D2 reports declining results is the finding: the system emits data no one feeds back. Severity scales with the gap between declared analysis activity (8.1) and observed system stasis.
 NON-FINDING: stability itself. An untouched flow that works is not a gap; untouched AND underperforming AND unexamined is.
 
-STEPS 5-9 ROADMAP NOTE: rules above are v1 depth, drawn from the method's outline; they expand alongside the step-by-step articles as published. Structural rules here are complete; coherence rules gain platform-specific evidence paths (`references/<platform>.md`) in v1.x.
+STEPS 5-9 ROADMAP NOTE: rules above are v1 depth, drawn from the method's outline; the step-by-step articles are published at https://elenion.digital/9-steps, and the rules expand from them in a later version. Structural rules here are complete; coherence rules gain platform-specific evidence paths (`references/<platform>.md`) in v1.x.
 
 ---
 

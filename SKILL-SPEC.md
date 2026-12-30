@@ -67,6 +67,6 @@ Direct, second person, technically precise, no em dashes, no filler, no marketin
 ## 9. Owner TODOs (not Code's)
 - License choice.
 - Regenerate the site checklist PDF from `pre-send-checklist.md`, formula-free; upload to R2 (existing TODO).
-- Publish Steps 5-9 articles; on each, add the deep link in the report template and bump the rules file.
+- Steps 5-9 articles are published and linked in the report template (v1.1.1); expand the rules file from them.
 - Produce `examples/example-audit.md` from a fictional ACME-posture account (v1.1).
 - Launch content: LinkedIn post (connectors give hands / skill gives judgment), Reddit r/emailmarketing post leading with a sample report, submissions to awesome-claude-skills lists.

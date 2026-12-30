@@ -1,6 +1,6 @@
 # 9 Steps of Email: Pre-Send Checklist
 
-Working version used by the 9 Steps of Email skill. Canonical branded version: 9steps.email (checklist PDF). Items marked * are structural: an unconfirmed * item means hold the send. Everything else is the sender's call.
+Working version used by the 9 Steps of Email skill. Canonical branded version: https://elenion.digital/email-marketing-checklist.pdf. Items marked * are structural: an unconfirmed * item means hold the send. Everything else is the sender's call.
 
 Rule IDs in brackets refer to `references/grading-rules.md`.
 
