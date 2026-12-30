@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.2.0 (unreleased)
+## v1.2.0 (2026-12-30)
 
 - Steps 5-9 rules expanded from the published articles; Steps 1-4 unchanged
 - Changed: 7.4 no longer drops every hard bounce after the first one. What happens to an address depends on the reason for the bounce
